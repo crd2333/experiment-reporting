@@ -1,32 +1,30 @@
-# Experiment reporting skill
+# Experiment Reporting
 
-当前为中文开发稿；确认定稿后再翻译成英文。
+An Agent Skill for organizing completed experiments into user-facing HTML reports: one copy of each artifact, a shared light desktop style, and lightweight verification. Reports use the user's language.
 
-用于实验完成后的结果组织和用户交付，覆盖首次生成报告、重整已有产物与已有报告。实验产物只保存一份，HTML 引用原件；页面固定浅色，面向桌面交互。
+## Contents
 
-## 文件
+- `SKILL.md` — agent workflow and editorial rules.
+- `assets/report-template.html` — starting page; copy to the experiment as `index.html`.
+- `assets/report.css` — standalone shared stylesheet.
+- `scripts/check_report.py` — Python 3 standard-library checker for local HTML links, anchors, duplicate IDs, and declared resources.
 
-- `SKILL.md`：agent 执行指导。
-- `assets/report.css`：独立的统一样式。
-- `assets/report-template.html`：复制到实验目录作为 `index.html` 的起点。
-- `scripts/check_report.py`：Python 3 标准库静态检查，无第三方依赖。
+## Use
 
-## 使用
-
-支持 Agent Skills 的工具可从本目录读取 `SKILL.md`。在支持技能命令的环境中可调用：
+Load `SKILL.md` through an Agent Skills-compatible tool. Where skill commands are supported:
 
 ```text
-/skill:experiment-reporting 将 <实验目录> 的结果整理成用户报告
+/skill:experiment-reporting Prepare a report for <experiment-directory>
 ```
 
-检查现有报告：
+Check a generated report:
 
 ```bash
 python3 scripts/check_report.py /path/to/experiment/index.html
 ```
 
-脚本跟随本地 HTML 链接，检查直接声明的链接、锚点、重复 ID 和资源是否存在。它不执行 JavaScript、不联网，也不检查 CSS 内的资源引用、动态媒体或播放行为。交互检查按环境选用已有浏览器工具，不依赖某个特定 skill。
+The checker does not execute JavaScript, fetch external URLs, or inspect CSS resource references. Use existing browser tooling for interactive checks; no specific browser skill is required.
 
-## 开发
+## Maintenance
 
-本目录为独立 Git 仓库。修改指导、模板或样式后，核对三者一致，并检查受影响的静态引用或桌面交互。测试产物留在临时目录，不加入 skill。
+This directory is an independent Git repository. Keep instructions, template, and style consistent; check only the behavior affected by a change. Store test outputs outside the skill.

@@ -1,98 +1,86 @@
 ---
 name: experiment-reporting
-description: 在实验完成后组织结果并构建面向用户的静态 HTML 报告。适用于首次汇报、已有实验产物的重新组织、对照结果可视化、实验交接、跨项目汇总及已有报告整理；附统一 CSS、页面模板与轻量静态检查脚本。
+description: Organize completed experiment results into concise, user-facing static HTML reports. Use when preparing an experiment handoff, reporting newly completed runs, reorganizing existing artifacts, visualizing comparisons, or consolidating reports across projects. Includes shared CSS, an HTML template, and a dependency-free link checker.
 ---
 
-# 实验结果组织与用户报告
+# Experiment Reporting
 
-目标：将实验产物组织成清晰、可复核的用户交付。用户打开一页就能知道为什么做、比较了什么、结果如何，并找到实际输入、参数和原始结果。默认自己完成整理。
+Turn experiment outputs into a clear, inspectable handoff, whether or not a report already exists. Organize around the experimental question, not execution order. Work directly unless the user requests delegation; reporting does not require rerunning experiments.
 
-适用两种入口：实验刚跑完、尚无报告；已有结果或报告需要重新组织。两种情况都按实验问题组织页面与产物，而不是按执行脚本、重试顺序或运行日志组织。整理本身不要求重新运行实验。
+## 1. Establish the result set
 
-## 1. 明确问题和结果范围
+Read project rules, the experiment plan, actual inputs, requests, and result records. Consult existing reports where available. Resolve conflicting conclusions or input versions against the relevant original conversation; archive the source of substantive corrections.
 
-- 读项目约定、实验计划、实际输入、请求与结果记录；有 README 或报告时一并参考。确认本轮要回答的问题，以及哪些结果回答了这个问题。
-- 素材版本、推荐意见或结论冲突时，查相关原始对话，采用最后一次明确复核；实质修正的来源留在归档。
-- 区分正式项、复用项、重复控制、smoke 和过程重试，分别计数。
-- 先确定有效结果、关键对照和主要发现，再安排页面。无现成 HTML 时直接构建，有现成页面时保留有用内容与交互。
+Identify the question, main comparisons, and findings before laying out the page. Count primary results, reused results, repeat controls, smoke tests, and retries separately.
 
-## 2. 一套产物，一个阅读入口
+## 2. Keep one copy of each artifact
 
-**实验产物只保留一份。** 在实验目录添加报告入口，或让单独的报告目录通过相对链接引用原有结果。不要为了展示，把视频、图片、回答和请求记录再复制一套到报告目录。
+Add the report to the experiment directory, or link from a separate report directory to the originals. **Do not duplicate images, videos, responses, or request records for presentation.** Cross-project inputs stay with their owner. Thumbnails, contact sheets, and annotated frames are useful derivatives, not replacements for originals.
 
-每轮一个主入口；多轮或多个项目另设轻量总览，用链接串起来。按实际需要选用：
+Use one entry page per experiment and a linked overview for multiple experiments. Adapt this layout to existing structure; create only what is needed:
 
 ```text
 <experiment>/
-  index.html               用户阅读入口
-  README.md                目的、设计、使用与目录导航
-  results.json             条件、结果和媒体路径等结构化记录
-  inputs/                  实际输入、来源与用途
-  runs/                    唯一一份最终产物、原始回答、请求与参数
-  review/                  用于复核的关键帧、拼图和标注
-  assets/                  CSS、页面脚本、必要缩略图
-  tools/                   当前可用的构建和核验工具
-  archive/                 过程脚本、日志、旧尝试、操作记录
+  index.html       User-facing entry
+  README.md        Purpose, design, usage, navigation
+  results.json     Conditions, measurements, artifact paths
+  inputs/          Actual inputs, provenance, roles
+  runs/            Original outputs, responses, requests, parameters
+  review/          Contact sheets, keyframes, annotations
+  assets/          CSS, page scripts, thumbnails
+  tools/           Current builders and checks
+  archive/         Logs, superseded scripts, attempts, operational notes
 ```
 
-- 这是职责划分，不是必须创建的目录清单。保留已有清晰结构，不为套模板搬动全部文件。
-- 需要迁移时移动原文件并更新引用；被服务或其他实验引用的路径保持稳定，必要时用符号链接兼容，不复制双份。
-- 跨项目素材保留在所属位置，通过链接或符号链接关联。缩略图、关键帧等派生材料按用途生成，不复制全尺寸原件充当展示资源。
-- 中间文件集中归档，保留有效输入、最终结果、原始回答、请求参数和结论所需的复核材料。锁文件确认无进程持有后再删；不按扩展名批量清理运行目录或依赖。批量迁移留一份清单即可。
+Move files rather than copying when reorganizing. Update references and preserve paths used by services or other experiments, using compatibility symlinks if necessary. Record bulk moves once. Preserve evidence supporting the conclusions; archive intermediate work. Remove locks only after confirming they are unused, and avoid extension-based cleanup of runtime directories or dependencies. Follow project rules for local data and version control.
 
-## 3. 正文写结论，不写排障流水账
+## 3. Write findings, not an execution diary
 
-顺序：**结论 → 目的与设计 → 关键对照 → 全部结果 → 数据入口**。
+Page order: **conclusion → purpose and design → key comparisons → full results → source links**. Write prose and UI labels in the user's language; preserve original inputs and responses verbatim.
 
-- 第一屏用一句话回答实验问题，再给规模和主要发现；指标卡选有意义的数量或测量，不必凑满四格。
-- 用具体观察支撑结论：哪项指标改变、哪帧发生事件、哪项动作遗漏、哪条回答检出。质量、时序和速度分别描述。
-- 保留影响判断的条件：输入角色与版本、prompt 差异、seed、步数、精度、硬件、分辨率、冷/热运行及计时范围。集中写一次。
-- 实测与估算分开；缺失数据留空并说明。有效结果中的截断、生成错误和关键未测项直接写明。
-- 下载中断、重启、已解决的 OOM 与重试放归档；影响最终可用配置或耗时的，在部署要点或时间表中说明一次。
-- 原始输入、回答、参数和计数如实保留。HTML 与 README 的总结保持一致，从同一份结果记录取数。
+- Answer the question in the opening sentence. Show meaningful counts or measurements, not a fixed quota of metric cards.
+- Support findings with specific observations: metric changes, event frames, missed actions, or detected details. Distinguish quality, timing, and speed.
+- State decision-relevant conditions once: input roles and versions, prompt differences, seeds, steps, precision, hardware, resolution, cold/warm state, and timing boundaries.
+- Separate measurements from estimates. Mark missing data, truncated responses, output defects, and important untested conditions plainly.
+- Archive resolved OOMs, interrupted downloads, restarts, and retries. Mention them in the report only when they affect the usable configuration or reported time.
+- Derive numbers from the original records and keep summaries consistent across HTML and Markdown.
 
-删去反复自证，改成事实：
+Replace defensive commentary with facts:
 
-| 避免 | 改为 |
+| Avoid | Prefer |
 | --- | --- |
-| 只是两个案例，不能证明整个模型…… | 两个案例，各 seed42。 |
-| 只是健康检查，不能证明实际能力…… | 完成加载与 health；能力对照见下一轮。 |
-| 不能把这个时间当作纯算法加速比…… | 双卡40步，含初始化；单卡4步，请求计时。 |
-| 没有用画面好看代替遮挡成功…… | f207–211：5帧隐藏／2帧提前露出。 |
+| These are only two cases and cannot prove overall capability… | Two cases, seed 42 each. |
+| This is only a health check, not proof of capability… | Loading and health checks passed; capability comparison follows. |
+| These timings cannot be treated as algorithmic speedups… | Two GPUs, 40 steps, includes startup; one GPU, 4 steps, request time. |
+| Visual appeal was not mistaken for successful occlusion… | Frames 207–211: hidden in 5/5 frames; visible early in 2/5. |
 
-## 4. 构建页面
+## 4. Build the page
 
-随附 `assets/report.css` 与 `assets/report-template.html` 为默认起点。下列资源路径均相对本 skill 目录，使用时先解析为实际路径。
+Resolve bundled paths relative to this skill directory. Copy `assets/report-template.html` to the experiment's `index.html` and `assets/report.css` to its `assets/report.css`, or apply the CSS to an existing page while preserving useful interactions.
 
-1. 将 CSS 复制到实验的 `assets/report.css`，模板复制为实验的 `index.html`。这只复制页面模板与样式；结果仍引用唯一原件。已有 HTML 可直接套用样式。
-2. 用真实内容替换 `【…】`，删掉无用模块。静态 HTML 优先；按结果规模添加必要筛选，不搭通用报告框架。
-3. 页面与媒体采用相对路径，直接用 `file://` 打开即可阅读。不依赖 CDN、远程字体、在线服务或浏览器存储，不用 `<base>` 改变链接语义。
-4. 数据在构建时嵌入页面，避免 `file://` 下用 `fetch()` 读取 JSON。转义文本、属性和内嵌 JSON，不将模型回答直接解释为 HTML。
-5. 有构建脚本时放 `tools/`，相对脚本或明确的实验根目录解析路径。归档旧构建脚本，避免重建时覆盖新报告。
+- Replace `{{…}}` placeholders, remove unused sections, and set the page language. Use static HTML and add filters only when useful; do not build a reporting framework.
+- Use relative links and support direct `file://` reading. Embed data at build time rather than fetching local JSON. Avoid CDNs, remote fonts, online services, browser storage, and `<base>`.
+- Escape text, attributes, and embedded JSON appropriately; never interpret raw model responses as HTML.
+- Keep active builders in `tools/`, with paths resolved from the script or an explicit experiment root. Archive obsolete builders so they cannot overwrite the current report.
 
-### 视觉与桌面交互
+### Presentation
 
-- 固定浅色主题：白色卡片、浅灰背景、深色正文、蓝色链接；沿用随附 CSS 的系统字体、内容宽度、标题层级、卡片与留白。
-- 面向桌面阅读和交互。不增加深色模式、主题切换、移动端专用布局或相应测试矩阵。
-- `.wrap` 页面；`.lead` 导语；`.stats` 指标；`.grid.two` / `.grid.three` 并排对照；`.panel` 说明卡；`.video-card` 视频；`.table-wrap` 长表；`.prose` 长文；`details` 折叠细节。
-- 使用语义化标题、带名称的控件和可见键盘焦点。长表局部滚动，正常桌面宽度下页面整体不横向溢出。
-- 图片保持原比例，按需加载，并提供 alt 与原图链接；视频用 `controls preload="none"`，按需加 poster，不同时自动播放全部视频。
-- 相同问题与条件并排对照；明确标注输入素材的角色。长输入、完整参数和回答可折叠，原文完整保留。
-- 播放、慢放、定位、逐帧与筛选按实验需要取用，保留已有的有用功能；帧率、帧号起点与时间换算来自实际记录。
-- 总览复用同一套样式与卡片，链接到各轮入口，避免再维护一套结果副本。
+Use the bundled light, desktop-oriented style: white cards, pale gray background, dark text, blue links, system fonts. Preserve its spacing and hierarchy. Do not add theme switching, mobile-specific layouts, or extra testing matrices.
 
-## 5. 轻量检查与交付
+Use `.wrap`, `.lead`, `.stats`, `.grid.two` / `.grid.three`, `.panel`, `.video-card`, `.table-wrap`, `.prose`, and `details` as needed. Provide semantic headings, labeled controls, visible keyboard focus, and local scrolling for wide tables.
 
-先执行随附静态检查，无第三方依赖：
+Compare matching cases side by side and label input roles. Collapse long inputs, parameters, and responses without dropping content. Keep images proportional, lazy-load them, and link to originals. Use video `controls preload="none"`; add posters as useful. Preserve or add playback, slow motion, seeking, frame stepping, and filtering only as the experiment needs. Derive frame/time conversions from actual metadata.
+
+## 5. Check and deliver
+
+Run the bundled Python 3 standard-library checker:
 
 ```bash
-python3 <skill目录>/scripts/check_report.py <实验目录>/index.html
+python3 <skill-dir>/scripts/check_report.py <experiment>/index.html
 ```
 
-它检查入口及链接到的本地 HTML 的链接、锚点、重复 ID 和媒体引用是否存在；报告中的数据、JavaScript 动态生成的资源和交互行为需要另外核对。
+It follows local HTML links and checks declared resources, anchors, and duplicate IDs. Separately verify counts, conditions, table values, conclusions, and removal of placeholders against the original records; use existing checksums where available.
 
-- 将数量、输入版本、表格数字和关键结论与原始记录核对，清除模板占位符；有既有 SHA256 时可据此核验。
-- 交互页面用当前环境已有的浏览器能力，检查一次桌面主流程：页面打开、关键筛选/播放/定位、控制台与资源加载。已有浏览器工具或相关 skill 时可使用，不预设工具名称，不复制浏览器框架，不为报告检查另装一套依赖。
-- 环境没有浏览器能力时，完成静态核验，并在交付回复简短说明交互未实测；不将其写成报告正文中的反复免责声明。
-- 检查材料放 `archive/`。交付回复给出主入口和重要结论，不重复验收流水账。
-- 实验数据与本机运行配置遵循项目的忽略和归档约定；可复用说明与工具单独维护。
+For interactive pages, use available browser tooling to check one desktop path: loading, key controls, console errors, and resource failures. No particular tool or skill is required; do not install or copy a browser framework for this task. If browser access is unavailable, complete static checks and briefly identify untested interactions in the handoff.
+
+Keep verification artifacts in `archive/`. Deliver the entry link and important findings, not a validation transcript.
