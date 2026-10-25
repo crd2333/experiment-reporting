@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>【实验名称】 · 实验结果</title>
-  <!-- 复制本文件为 index.html，并将随附 CSS 复制到 assets/report.css。 -->
+  <!-- 在实验目录生成 index.html，CSS 放入 assets/report.css；所有结果链接引用唯一原件。 -->
   <link rel="stylesheet" href="assets/report.css">
 </head>
 <body>
@@ -49,12 +49,12 @@
         <h2 id="design-title">目的与设计</h2>
         <div class="panel">
           <p><strong>问题：</strong>【本轮实验要决定什么。】</p>
-          <p><strong>统一条件：</strong>【案例、输入、prompt、seed、分辨率等。】</p>
-          <p><strong>对照变量：</strong>【方案差异；普通参考图与首帧等输入角色。】</p>
+          <p><strong>统一条件：</strong>【案例、输入、参数与运行环境等。】</p>
+          <p><strong>对照变量：</strong>【本轮比较的方案差异，以及各输入的用途。】</p>
           <p><strong>测量：</strong>【评价项目、计时范围、硬件与冷/热运行条件。】</p>
           <details>
-            <summary>完整提示词与参数</summary>
-            <div class="prose"><pre>【原始 prompt 与参数，保留原文。】</pre></div>
+            <summary>完整输入与参数</summary>
+            <div class="prose"><pre>【原始输入说明与参数，保留原文或链接原始记录。】</pre></div>
           </details>
         </div>
       </section>
@@ -72,7 +72,7 @@
             </tbody>
           </table>
         </div>
-        <!-- 按需要添加结果画廊。下面示例替换路径后再启用，避免空资源请求。
+        <!-- 按需要添加结果画廊。示例路径指向实验原件，不复制产物到报告目录。替换路径后再启用。
         <div class="grid two evidence">
           <figure>
             <a href="runs/case-a/output.png"><img src="runs/case-a/output.png" loading="lazy" alt="方案A：说明关键观察"></a>
