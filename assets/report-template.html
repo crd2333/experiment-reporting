@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>【实验名称】 · 实验结果</title>
+  <!-- 复制本文件为 index.html，并将随附 CSS 复制到 assets/report.css。 -->
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">实验对照 · 【日期】</p>
+      <h1>【实验名称】</h1>
+      <p class="lead">【一句话回答实验问题：主要结果，以及据此采取的选择。】</p>
+      <nav aria-label="报告章节">
+        <a href="#findings">主要发现</a>
+        <a href="#design">实验设计</a>
+        <a href="#comparison">结果对照</a>
+        <a href="#records">数据入口</a>
+      </nav>
+      <!-- 按实际需要增减指标格，不把过程重试计入正式结果。 -->
+      <div class="stats" aria-label="实验概览">
+        <div><strong>【数量】</strong><span>正式结果</span></div>
+        <div><strong>【数量】</strong><span>对照方案</span></div>
+        <div><strong>【数量】</strong><span>案例</span></div>
+        <div><strong>【实测值】</strong><span>【关键指标与单位】</span></div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="findings" aria-labelledby="findings-title">
+        <h2 id="findings-title">主要发现</h2>
+        <div class="grid two">
+          <article class="panel finding">
+            <h3>【发现一】</h3>
+            <p>【具体观察或测量，以及它回答的实验问题。】</p>
+          </article>
+          <article class="panel finding">
+            <h3>【发现二】</h3>
+            <p>【另一项关键结果，写出影响选择的条件或实际问题。】</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="design" aria-labelledby="design-title">
+        <h2 id="design-title">目的与设计</h2>
+        <div class="panel">
+          <p><strong>问题：</strong>【本轮实验要决定什么。】</p>
+          <p><strong>统一条件：</strong>【案例、输入、prompt、seed、分辨率等。】</p>
+          <p><strong>对照变量：</strong>【方案差异；普通参考图与首帧等输入角色。】</p>
+          <p><strong>测量：</strong>【评价项目、计时范围、硬件与冷/热运行条件。】</p>
+          <details>
+            <summary>完整提示词与参数</summary>
+            <div class="prose"><pre>【原始 prompt 与参数，保留原文。】</pre></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="comparison" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">结果对照</h2>
+        <p class="muted">【说明表中观察与指标的口径，或引导用户查看最有解释力的对照。】</p>
+        <div class="table-wrap" role="region" aria-label="结果对照表，可横向滚动" tabindex="0">
+          <table>
+            <caption>【案例或主对照名称】</caption>
+            <thead><tr><th scope="col">方案</th><th scope="col">输入条件</th><th scope="col">观察</th><th scope="col">耗时</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">【方案A】</th><td>【实际输入】</td><td>【具体结果】</td><td>【实测与单位】</td></tr>
+              <tr><th scope="row">【方案B】</th><td>【实际输入】</td><td>【具体结果】</td><td>【实测与单位】</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- 按需要添加结果画廊。下面示例替换路径后再启用，避免空资源请求。
+        <div class="grid two evidence">
+          <figure>
+            <a href="runs/case-a/output.png"><img src="runs/case-a/output.png" loading="lazy" alt="方案A：说明关键观察"></a>
+            <figcaption>方案A · 输入角色、关键参数与观察</figcaption>
+          </figure>
+          <article class="video-card">
+            <div class="card-head"><h3>方案B</h3><p>案例与输入条件</p></div>
+            <video controls preload="none" aria-label="方案B生成视频" src="runs/case-b/output.mp4"></video>
+            <div class="card-links"><a href="runs/case-b/output.mp4">原片</a><a href="runs/case-b/record.json">参数</a></div>
+          </article>
+        </div>
+        -->
+      </section>
+
+      <section id="records" class="documents" aria-labelledby="records-title">
+        <h2 id="records-title">数据入口</h2>
+        <p>【替换为本轮实际存在的输入清单、结果数据、原始媒体与复现工具链接。】</p>
+      </section>
+    </main>
+    <footer>【实验名称】 · 【结果日期或版本】</footer>
+  </div>
+</body>
+</html>
