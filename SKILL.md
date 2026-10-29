@@ -5,7 +5,7 @@ description: Organize completed experiment results into concise, user-facing sta
 
 # Experiment Reporting
 
-Turn experiment outputs into a clear, inspectable handoff, whether or not a report already exists. Organize around the experimental question, not execution order. Work directly unless the user requests delegation; reporting does not require rerunning experiments.
+Turn experiment outputs into a clear, inspectable handoff, whether or not a report already exists. Prioritize convenient desktop reading and comparison for the user, and simple page organization for the agent. Organize around the experimental question, not execution order. Work directly unless the user requests delegation; reporting does not require rerunning experiments.
 
 ## 1. Establish the result set
 
@@ -65,7 +65,7 @@ Resolve bundled paths relative to this skill directory. Copy `assets/report-temp
 
 ### Presentation
 
-Use the bundled light, desktop-oriented style: white cards, pale gray background, dark text, blue links, system fonts. Preserve its spacing and hierarchy. Do not add theme switching, mobile-specific layouts, or extra testing matrices.
+Target desktop browsers only; mobile preview, mobile layouts, and mobile testing are out of scope. Use the bundled light style: white cards, pale gray background, dark text, blue links, system fonts. Adapt spacing, widths, and columns to make results easy to read and compare on desktop. Prefer simple layouts and reuse the shared CSS; do not add responsive breakpoints or other complexity for mobile compatibility. Do not add theme switching or extra testing matrices.
 
 Use `.wrap`, `.lead`, `.stats`, `.grid.two` / `.grid.three`, `.panel`, `.video-card`, `.table-wrap`, `.prose`, and `details` as needed. Provide semantic headings, labeled controls, visible keyboard focus, and local scrolling for wide tables.
 

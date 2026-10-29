@@ -1,6 +1,6 @@
 # Experiment Reporting
 
-An Agent Skill for organizing completed experiments into user-facing HTML reports: one copy of each artifact, a shared light desktop style, and lightweight verification. Reports use the user's language.
+An Agent Skill for organizing completed experiments into user-facing HTML reports: one copy of each artifact, a shared light desktop style, and lightweight verification. Reports use the user's language. The goal is convenient result browsing and comparison for users, with simple page organization for agents. Only desktop browsers are in scope; mobile preview, adaptation, and testing are not required.
 
 ## Contents
 
