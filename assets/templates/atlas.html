@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <title>{{ATLAS_TITLE}}</title>
+  <!-- Atlas pattern: compact card grid + native <dialog> detail viewer with Left/Right navigation.
+       Filter options with zero matching items are pruned automatically by report.js. -->
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap" data-atlas>
+    <header>
+      <p class="eyebrow">{{ATLAS_LABEL}} · {{DATE}}</p>
+      <h1>{{ATLAS_TITLE}}</h1>
+      <p class="lead">{{ONE_SENTENCE_SUMMARY}}</p>
+    </header>
+
+    <main id="main">
+      <div class="toolbar">
+        <label style="flex: 1 1 240px; max-width: 420px;">Search
+          <input type="search" data-atlas-search placeholder="Filter by title, tag, or note">
+        </label>
+        <label>Category
+          <select data-atlas-filter="category">
+            <option value="">All</option>
+            <option value="indoor">Indoor</option>
+            <option value="outdoor">Outdoor</option>
+          </select>
+        </label>
+        <label>Status
+          <select data-atlas-filter="status">
+            <option value="">All</option>
+            <option value="ready">Ready</option>
+            <option value="adjusted">Adjusted</option>
+          </select>
+        </label>
+        <span class="small muted" data-atlas-count style="margin-left: auto;"></span>
+      </div>
+
+      <ul class="atlas-grid">
+        <li data-atlas-item data-title="{{ITEM_ONE_TITLE}}" data-category="indoor" data-status="ready" data-search="{{ITEM_ONE_SEARCH}}">
+          <button type="button" class="atlas-card">
+            <img loading="lazy" src="runs/item-1/preview.png" alt="{{ITEM_ONE_TITLE}}">
+            <div class="atlas-card-body">
+              <div class="atlas-card-title">{{ITEM_ONE_TITLE}}</div>
+              <div class="atlas-card-foot">
+                <span>Indoor</span>
+                <span class="tag ok">Ready</span>
+              </div>
+            </div>
+          </button>
+          <template>
+            <div class="compare-row" data-sync-row>
+              <div class="media-slot">
+                <div class="slot-head"><strong>Reference</strong></div>
+                <div class="slot-media"><img src="runs/item-1/ref.png" alt="Reference"></div>
+              </div>
+              <div class="media-slot">
+                <div class="slot-head"><strong>Preview</strong></div>
+                <div class="slot-media"><video controls preload="metadata" src="runs/item-1/preview.mp4"></video></div>
+              </div>
+            </div>
+            <details>
+              <summary>Prompt &amp; parameters</summary>
+              <pre class="code-box prose-text">{{ITEM_ONE_PROMPT}}</pre>
+            </details>
+          </template>
+        </li>
+      </ul>
+    </main>
+
+    <dialog class="modal" data-atlas-dialog aria-label="Case detail">
+      <div class="modal-head">
+        <div>
+          <h2 data-modal-title></h2>
+          <span class="small muted" data-modal-pos></span>
+        </div>
+        <div class="modal-nav">
+          <button type="button" data-modal-prev>Prev (←)</button>
+          <button type="button" data-modal-next>Next (→)</button>
+          <button type="button" data-modal-close>Close</button>
+        </div>
+      </div>
+      <div class="modal-body" data-modal-body></div>
+    </dialog>
+
+    <footer>
+      <span>{{ATLAS_TITLE}}</span>
+      <span>{{DATE}}</span>
+    </footer>
+  </div>
+  <script src="assets/report.js"></script>
+</body>
+</html>

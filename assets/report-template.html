@@ -3,30 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light">
-  <title>{{EXPERIMENT_TITLE}} · Results</title>
-  <!-- Copy to the experiment as index.html; place CSS at assets/report.css.
-       Localize prose, UI labels, and lang. Result links point to original artifacts. -->
+  <title>{{EXPERIMENT_TITLE}}</title>
+  <!-- Copy to <experiment>/index.html; place report.css (and report.js if interactive) in assets/.
+       Localize all visible text and lang. Remove unused sections and placeholders. -->
   <link rel="stylesheet" href="assets/report.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header>
-      <p class="eyebrow">Experiment comparison · {{DATE}}</p>
+      <p class="eyebrow">{{EXPERIMENT_LABEL}} · {{DATE}}</p>
       <h1>{{EXPERIMENT_TITLE}}</h1>
-      <p class="lead">{{ONE_SENTENCE_ANSWER_AND_RECOMMENDATION}}</p>
-      <nav aria-label="Report sections">
+      <p class="lead">{{ONE_SENTENCE_CONCLUSION}}</p>
+      <nav aria-label="Sections">
         <a href="#findings">Findings</a>
-        <a href="#design">Design</a>
         <a href="#comparison">Comparison</a>
-        <a href="#records">Source records</a>
+        <a href="#setup">Setup</a>
       </nav>
-      <!-- Keep only useful metrics. Exclude retries from primary result counts. -->
-      <div class="stats" aria-label="Experiment overview">
-        <div><strong>{{RESULT_COUNT}}</strong><span>Primary results</span></div>
-        <div><strong>{{VARIANT_COUNT}}</strong><span>Variants</span></div>
+      <!-- Keep only decision-relevant metrics; omit this block if counts add no value. -->
+      <div class="stats" aria-label="Overview">
         <div><strong>{{CASE_COUNT}}</strong><span>Cases</span></div>
-        <div><strong>{{MEASURED_VALUE}}</strong><span>{{METRIC_AND_UNIT}}</span></div>
+        <div><strong>{{VARIANT_COUNT}}</strong><span>Variants</span></div>
+        <div><strong>{{KEY_METRIC}}</strong><span>{{KEY_METRIC_LABEL}}</span></div>
       </div>
     </header>
 
@@ -35,64 +33,92 @@
         <h2 id="findings-title">Findings</h2>
         <div class="grid two">
           <article class="panel finding">
-            <h3>{{FINDING_ONE}}</h3>
-            <p>{{SUPPORTING_OBSERVATION_OR_MEASUREMENT}}</p>
+            <h3>{{FINDING_ONE_TITLE}}</h3>
+            <p>{{FINDING_ONE_EVIDENCE}}</p>
           </article>
           <article class="panel finding">
-            <h3>{{FINDING_TWO}}</h3>
-            <p>{{SUPPORTING_OBSERVATION_AND_RELEVANT_CONDITIONS}}</p>
+            <h3>{{FINDING_TWO_TITLE}}</h3>
+            <p>{{FINDING_TWO_EVIDENCE}}</p>
           </article>
         </div>
       </section>
 
-      <section id="design" aria-labelledby="design-title">
-        <h2 id="design-title">Purpose and design</h2>
+      <section id="comparison" aria-labelledby="comparison-title" data-col-group>
+        <div class="section-head">
+          <h2 id="comparison-title">Comparison</h2>
+          <div class="col-toggles" aria-label="Toggle variants">
+            <label class="toggle-pill"><input type="checkbox" data-col-toggle="input" checked> Input</label>
+            <label class="toggle-pill"><input type="checkbox" data-col-toggle="a" checked> {{VARIANT_A}}</label>
+            <label class="toggle-pill"><input type="checkbox" data-col-toggle="b" checked> {{VARIANT_B}}</label>
+          </div>
+        </div>
+
+        <article class="panel" data-sync-row>
+          <div class="section-head">
+            <h3>{{CASE_ONE_TITLE}}</h3>
+            <span class="small muted">{{CASE_ONE_SUBTITLE}}</span>
+          </div>
+          <p class="small muted">{{CASE_ONE_OBSERVATION}}</p>
+
+          <!-- Keep sync bar minimal: one play toggle + shared scrubber. Trust native <video controls>. -->
+          <div class="sync-bar">
+            <button type="button" class="primary" data-sync-play data-label-pause="Pause all">Play together</button>
+            <input type="range" min="0" max="10" step="0.05" value="0" data-sync-scrub aria-label="Seek row">
+            <span class="sync-clock" data-sync-clock>0:00 / 0:00</span>
+          </div>
+
+          <div class="compare-row">
+            <div class="media-slot" data-col="input">
+              <div class="slot-head"><strong>Input</strong><span class="tag neutral">Reference</span></div>
+              <div class="slot-media"><video controls preload="metadata" src="runs/case-1/input.mp4"></video></div>
+              <div class="slot-meta"><p>{{INPUT_SHORT_NOTE}}</p></div>
+            </div>
+            <div class="media-slot" data-col="a">
+              <div class="slot-head"><strong>{{VARIANT_A}}</strong><span class="tag">Baseline</span></div>
+              <div class="slot-media"><video controls preload="metadata" src="runs/case-1/variant-a.mp4"></video></div>
+              <div class="slot-meta">
+                <p>{{VARIANT_A_DELTA_OR_NOTE}}</p>
+                <details>
+                  <summary>Prompt</summary>
+                  <pre class="code-box prose-text">{{VARIANT_A_PROMPT}}</pre>
+                </details>
+              </div>
+            </div>
+            <div class="media-slot" data-col="b">
+              <div class="slot-head"><strong>{{VARIANT_B}}</strong><span class="tag ok">Preferred</span></div>
+              <div class="slot-media"><video controls preload="metadata" src="runs/case-1/variant-b.mp4"></video></div>
+              <div class="slot-meta">
+                <p>{{VARIANT_B_DELTA_OR_NOTE}}</p>
+                <details>
+                  <summary>Prompt &amp; diff</summary>
+                  <!-- Insert output of scripts/render_diff.py here when comparing prompts. -->
+                  <pre class="code-box prose-text">{{VARIANT_B_PROMPT}}</pre>
+                </details>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Shared setup</h2>
         <div class="panel">
-          <p><strong>Question:</strong> {{DECISION_THIS_EXPERIMENT_INFORMS}}</p>
-          <p><strong>Shared conditions:</strong> {{CASES_INPUTS_PARAMETERS_ENVIRONMENT}}</p>
-          <p><strong>Variables:</strong> {{VARIANT_DIFFERENCES_AND_INPUT_ROLES}}</p>
-          <p><strong>Measurements:</strong> {{METRICS_TIMING_BOUNDARIES_HARDWARE_COLD_OR_WARM}}</p>
+          <p><strong>Question:</strong> {{QUESTION}}</p>
+          <p><strong>Shared conditions:</strong> {{SHARED_CONDITIONS}}</p>
+          <p><strong>Variables:</strong> {{VARIABLES}}</p>
           <details>
-            <summary>Full inputs and parameters</summary>
-            <div class="prose"><pre>{{VERBATIM_INPUTS_AND_PARAMETERS_OR_LINK_ORIGINAL_RECORDS}}</pre></div>
+            <summary>Verbatim parameters</summary>
+            <pre class="code-box">{{SHARED_PARAMETERS}}</pre>
           </details>
         </div>
       </section>
-
-      <section id="comparison" aria-labelledby="comparison-title">
-        <h2 id="comparison-title">Comparison</h2>
-        <p class="muted">{{METRIC_DEFINITIONS_OR_GUIDANCE_FOR_READING_THE_COMPARISON}}</p>
-        <div class="table-wrap" role="region" aria-label="Comparison table; scroll horizontally" tabindex="0">
-          <table>
-            <caption>{{CASE_OR_COMPARISON_NAME}}</caption>
-            <thead><tr><th scope="col">Variant</th><th scope="col">Inputs</th><th scope="col">Observation</th><th scope="col">Time</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">{{VARIANT_A}}</th><td>{{INPUT_A}}</td><td>{{RESULT_A}}</td><td>{{MEASURED_TIME_A}}</td></tr>
-              <tr><th scope="row">{{VARIANT_B}}</th><td>{{INPUT_B}}</td><td>{{RESULT_B}}</td><td>{{MEASURED_TIME_B}}</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <!-- Optional gallery: replace paths before enabling; link to original artifacts.
-        <div class="grid two evidence">
-          <figure>
-            <a href="runs/case-a/output.png"><img src="runs/case-a/output.png" loading="lazy" alt="Variant A: describe the key observation"></a>
-            <figcaption>Variant A · Input role, key parameters, observation</figcaption>
-          </figure>
-          <article class="video-card">
-            <div class="card-head"><h3>Variant B</h3><p>Case and input conditions</p></div>
-            <video controls preload="none" aria-label="Variant B output" src="runs/case-b/output.mp4"></video>
-            <div class="card-links"><a href="runs/case-b/output.mp4">Original video</a><a href="runs/case-b/record.json">Parameters</a></div>
-          </article>
-        </div>
-        -->
-      </section>
-
-      <section id="records" class="documents" aria-labelledby="records-title">
-        <h2 id="records-title">Source records</h2>
-        <p>{{LINK_ACTUAL_INPUT_MANIFESTS_RESULTS_ORIGINAL_OUTPUTS_AND_REPRODUCTION_TOOLS}}</p>
-      </section>
     </main>
-    <footer>{{EXPERIMENT_TITLE}} · {{RESULT_DATE_OR_VERSION}}</footer>
+
+    <footer>
+      <span>{{EXPERIMENT_TITLE}}</span>
+      <span>{{DATE}}</span>
+    </footer>
   </div>
+  <script src="assets/report.js"></script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <title>{{DECK_TITLE}}</title>
+  <!-- Sidebar page-switching deck: tight 22px sidebar gap, discrete page switching via click or Left/Right keys. -->
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">{{DECK_LABEL}} · {{DATE}}</p>
+      <h1>{{DECK_TITLE}}</h1>
+      <p class="lead">{{ONE_SENTENCE_SUMMARY}}</p>
+    </header>
+
+    <main id="main" class="deck" data-deck>
+      <aside class="deck-nav" aria-label="Pages">
+        <div class="deck-nav-title">Sections</div>
+        <button type="button" data-deck-btn><span class="nav-num">01</span><span>{{PAGE_ONE_TITLE}}</span></button>
+        <button type="button" data-deck-btn><span class="nav-num">02</span><span>{{PAGE_TWO_TITLE}}</span></button>
+      </aside>
+
+      <div>
+        <article class="panel" data-deck-page="page-1">
+          <div class="section-head">
+            <h2>{{PAGE_ONE_TITLE}}</h2>
+            <span class="small muted">{{PAGE_ONE_META}}</span>
+          </div>
+          <p class="muted">{{PAGE_ONE_NOTE}}</p>
+          <div class="media-slot">
+            <div class="slot-head"><strong>{{MEDIA_ONE_LABEL}}</strong></div>
+            <div class="slot-media"><video controls preload="metadata" src="runs/board-1.mp4"></video></div>
+          </div>
+          <details>
+            <summary>Inputs &amp; prompt</summary>
+            <pre class="code-box prose-text">{{PAGE_ONE_PROMPT}}</pre>
+          </details>
+        </article>
+
+        <article class="panel" data-deck-page="page-2" hidden>
+          <div class="section-head">
+            <h2>{{PAGE_TWO_TITLE}}</h2>
+            <span class="small muted">{{PAGE_TWO_META}}</span>
+          </div>
+          <p class="muted">{{PAGE_TWO_NOTE}}</p>
+          <div class="media-slot">
+            <div class="slot-head"><strong>{{MEDIA_TWO_LABEL}}</strong></div>
+            <div class="slot-media"><video controls preload="metadata" src="runs/board-2.mp4"></video></div>
+          </div>
+        </article>
+
+        <div class="deck-pager">
+          <button type="button" data-deck-prev>← Previous</button>
+          <span class="small muted" data-deck-pos></span>
+          <button type="button" data-deck-next>Next →</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>{{DECK_TITLE}}</span>
+      <span>Use ← / → keys to switch pages</span>
+    </footer>
+  </div>
+  <script src="assets/report.js"></script>
+</body>
+</html>
